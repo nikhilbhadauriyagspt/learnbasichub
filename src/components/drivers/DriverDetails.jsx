@@ -22,7 +22,7 @@ const DriverDetails = ({ title, subheading, content, items, dark = false }) => {
           {items.map((item, idx) => (
             <div 
               key={idx} 
-              className={`p-8 md:p-12 rounded-[2rem] border transition-all duration-500 hover:-translate-y-1 ${
+              className={`p-8 md:p-12 rounded-3xl border transition-all duration-500 hover:-translate-y-1 ${
                 dark 
                 ? 'bg-zinc-900/50 border-zinc-800 hover:border-blue-600/50 hover:bg-zinc-900' 
                 : 'bg-zinc-50 border-zinc-100 hover:border-blue-600/20 hover:bg-white hover:shadow-2xl hover:shadow-black/[0.02]'

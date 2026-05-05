@@ -1,38 +1,47 @@
-import React from 'react';
-import { HelpCircle, ChevronDown, BookOpen, Sparkles } from 'lucide-react';
+import React from "react";
+import { HelpCircle, ChevronDown, BookOpen } from "lucide-react";
 
 const FAQItem = ({ q, a, index }) => {
   const [isOpen, setIsOpen] = React.useState(index === 0);
 
   return (
-    <div className={`mb-4 overflow-hidden rounded-[18px] border transition-all duration-300 ${
-      isOpen ? 'border-blue-200 bg-white shadow-[0_15px_40px_rgba(37,99,235,0.07)]' : 'border-zinc-100 bg-zinc-50'
-    }`}>
+    <div
+      className={`rounded-2xl border transition-all duration-300 ${
+        isOpen
+          ? "bg-white border-[#1e3a8a]/30 shadow-[0_18px_45px_rgba(30,58,138,0.08)]"
+          : "bg-white border-[#e5edf3] hover:border-[#1e3a8a]/40"
+      }`}
+    >
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-full flex items-center justify-between gap-5 px-6 md:px-8 py-6 text-left"
       >
-        <span className="flex items-center gap-4">
-          <span className={`w-9 h-9 rounded-full flex items-center justify-center text-sm ${
-            isOpen ? 'bg-blue-600 text-white' : 'bg-white text-zinc-500'
-          }`}>
+        <div className="flex items-center gap-4">
+          <span
+            className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold shrink-0 ${
+              isOpen
+                ? "bg-[#1e3a8a] text-white"
+                : "bg-[#eef8ff] text-[#1e3a8a]"
+            }`}
+          >
             {index + 1}
           </span>
-          <span className="text-[16px] md:text-[18px] text-zinc-900 font-medium">
+
+          <h3 className="text-[16px] md:text-[18px] text-[#1e3a8a] font-semibold leading-snug">
             {q}
-          </span>
-        </span>
+          </h3>
+        </div>
 
         <ChevronDown
           size={22}
-          className={`shrink-0 text-blue-600 transition-transform duration-300 ${
-            isOpen ? 'rotate-180' : ''
+          className={`text-[#1e3a8a] shrink-0 transition-transform duration-300 ${
+            isOpen ? "rotate-180" : ""
           }`}
         />
       </button>
 
-      <div className={`${isOpen ? 'block' : 'hidden'} px-6 md:px-8 pb-7 md:pl-[86px]`}>
-        <p className="text-zinc-600 text-[15px] leading-7 max-w-3xl">
+      <div className={`${isOpen ? "block" : "hidden"} px-6 md:px-8 pb-7 md:pl-[86px]`}>
+        <p className="text-[#52606d] text-[15px] leading-7 max-w-3xl">
           {a}
         </p>
       </div>
@@ -43,67 +52,89 @@ const FAQItem = ({ q, a, index }) => {
 const FAQSection = () => {
   const faqs = [
     {
-      q: 'What is a driver in simple words?',
-      a: 'A driver is a small piece of software that helps your computer understand how to work with a device, such as sound, display, printer, keyboard, WiFi, or storage.',
+      q: "What is a driver in simple words?",
+      a: "A driver is a small software part that helps your computer communicate with hardware like sound, display, WiFi, printers, USB devices, and storage.",
     },
     {
-      q: 'Why does a computer need drivers?',
-      a: 'Drivers help the operating system and hardware communicate clearly. Without the right driver, a device may not work properly or may only work with limited features.',
+      q: "Why does a computer need drivers?",
+      a: "Drivers help hardware and software understand each other. Without the right driver, a device may not respond properly or may work with limited features.",
     },
     {
-      q: 'What are the common types of drivers?',
-      a: 'Common driver types include display drivers, audio drivers, network drivers, printer drivers, USB drivers, Bluetooth drivers, storage drivers, and input device drivers.',
+      q: "What are the common types of drivers?",
+      a: "Common driver types include display drivers, audio drivers, network drivers, printer drivers, Bluetooth drivers, USB drivers, and storage drivers.",
     },
     {
-      q: 'How can I know if a driver may be causing an issue?',
-      a: 'Simple signs can include no sound, weak display quality, WiFi not connecting, printer not responding, USB devices not showing, or a device working differently after an update.',
+      q: "Can drivers affect everyday computer use?",
+      a: "Yes. Drivers can affect screen quality, sound output, internet connection, printer response, device detection, and overall system stability.",
     },
     {
-      q: 'Do drivers affect system performance?',
-      a: 'Yes, drivers can affect how smoothly devices respond. A suitable driver can help improve stability, compatibility, display quality, sound output, and connection behavior.',
+      q: "Is this driver information beginner friendly?",
+      a: "Yes. Learn Basics Hub explains driver topics in simple language, so users can understand the basics without confusing technical terms.",
     },
     {
-      q: 'Is driver information useful for beginners?',
-      a: 'Yes. Learning the basics of drivers can help you understand why devices behave a certain way and what role software plays in keeping hardware connected.',
+      q: "Is this section only for learning?",
+      a: "Yes. This content is created for educational reading and helps users understand how drivers support computer hardware and connected devices.",
     },
   ];
 
   return (
-    <section className="py-24 bg-white relative overflow-hidden font-['Poppins']">
-      <div className="absolute top-0 right-0 w-[520px] h-[520px] bg-blue-50 rounded-full blur-[120px] -mr-64 -mt-64 pointer-events-none" />
+    <section className="w-full bg-white py-24 font-['Poppins'] overflow-hidden">
+      <div className="max-w-[1300px] mx-auto px-6 md:px-12">
+        
+        {/* Heading */}
+        <div className="text-center max-w-[780px] mx-auto mb-16">
+          <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#eef8ff] text-[#1e3a8a] text-[12px] font-semibold uppercase tracking-wider mb-5">
+            <HelpCircle size={16} />
+            Driver FAQ
+          </span>
 
-      <div className="max-w-[1300px] mx-auto px-6 md:px-12 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+          <h2 className="text-[38px] md:text-[48px] font-semibold text-[#1e3a8a] leading-tight mb-5">
+            Common Questions About Drivers
+          </h2>
+
+          <p className="text-[#5b6673] text-[16px] leading-8 max-w-[680px] mx-auto">
+            Simple answers for users who want to understand how drivers help a
+            computer work with sound, display, internet, printers, USB devices,
+            and other connected hardware.
+          </p>
+        </div>
+
+        <div className="grid lg:grid-cols-12 gap-10 items-start">
           
-          <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 text-blue-600 text-[11px] uppercase tracking-[0.18em] mb-6">
-              <HelpCircle size={16} />
-              Driver Learning
-            </div>
-
-            <h2 className="text-[38px] md:text-[46px] font-normal text-zinc-900 leading-tight mb-6">
-              Simple Questions About Drivers
-            </h2>
-
-            <p className="text-zinc-600 text-[16px] leading-8 max-w-[460px] mb-8">
-              Clear answers for anyone who wants to understand how drivers help a computer
-              work with hardware and connected devices.
-            </p>
-
-            <div className="rounded-[24px] bg-[#f7fbff] border border-blue-100 p-7">
-              <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-blue-600 mb-5 shadow-sm">
-                <BookOpen size={24} />
+          {/* Left Card */}
+          <div className="lg:col-span-4">
+            <div className="rounded-3xl bg-[#f8fbff] border border-[#e3edf7] p-8 sticky top-8">
+              <div className="w-14 h-14 rounded-2xl bg-[#1e3a8a] text-white flex items-center justify-center mb-6">
+                <BookOpen size={26} />
               </div>
-              <h3 className="text-[20px] text-zinc-900 mb-3 font-medium">
-                Educational Only
+
+              <h3 className="text-[25px] font-semibold text-[#1e3a8a] mb-4">
+                Learn Drivers Easily
               </h3>
-              <p className="text-zinc-600 text-[14px] leading-7">
-                This section is created to explain driver basics in a simple and easy-to-read way.
+
+              <p className="text-[#52606d] text-[15px] leading-7 mb-7">
+                This section explains driver topics in a clean and simple way,
+                so beginners can understand computer hardware communication
+                without heavy technical language.
               </p>
+
+              <div className="space-y-4">
+                {["Beginner friendly", "Simple wording", "Educational content"].map(
+                  (item, index) => (
+                    <div key={index} className="flex items-center gap-3">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#1e3a8a]" />
+                      <span className="text-[#1e3a8a] text-[15px] font-medium">
+                        {item}
+                      </span>
+                    </div>
+                  )
+                )}
+              </div>
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          {/* FAQ List */}
+          <div className="lg:col-span-8 space-y-5">
             {faqs.map((faq, i) => (
               <FAQItem key={i} index={i} q={faq.q} a={faq.a} />
             ))}

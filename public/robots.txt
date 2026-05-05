@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lappytutor.co/sitemap.xml
+Sitemap: https://learnbasicshub.co/sitemap.xml
 
 

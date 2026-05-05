@@ -1,84 +1,130 @@
-import { Mail } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Mail, BookOpen, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
+  const quickLinks = [
+    { name: "Home", path: "/" },
+    { name: "About Us", path: "/about" },
+    { name: "Ask Us", path: "/ask" },
+  ];
+
+  const driverTopics = [
+    { name: "Display & Graphics Basics", path: "/drivers/graphics" },
+    { name: "Sound & Audio Drivers", path: "/drivers/audio" },
+    { name: "WiFi & Network Drivers", path: "/drivers/network" },
+    { name: "Printer Driver Information", path: "/drivers/printer" },
+    { name: "Advanced Display Support", path: "/drivers/advanced" },
+  ];
+
+  const policies = [
+    { name: "Privacy Policy", path: "/privacy-policy" },
+    { name: "Terms of Service", path: "/terms-of-service" },
+    { name: "Disclaimer", path: "/disclaimer" },
+    { name: "Cookie Policy", path: "/cookie-policy" },
+  ];
+
+  const LinkList = ({ title, links }) => (
+    <div>
+      <h3 className="text-[18px] font-semibold text-[#1e3a8a] mb-5">
+        {title}
+      </h3>
+
+      <div className="space-y-3">
+        {links.map((link, index) => (
+          <Link
+            key={index}
+            to={link.path}
+            className="group flex items-center gap-2 text-[#52606d] hover:text-[#1e3a8a] text-[14px] transition"
+          >
+            <ArrowRight
+              size={14}
+              className="opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all"
+            />
+            {link.name}
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+
   return (
-    <footer className="w-full bg-white text-[#111827] font-['Poppins']">
-      <div className="w-full px-6 md:px-12 lg:px-24 py-16">
-        <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+    <footer className="w-full bg-white font-['Poppins'] border-t border-[#e5edf3]">
+      
+      {/* Full Width Top Area */}
+      <div className="w-full bg-[#f8fbff] border-b border-[#e5edf3]">
+        <div className="w-full px-6 md:px-12 lg:px-24 py-14">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+            <div className="max-w-[760px]">
+              <Link to="/" className="inline-block mb-5">
+                <img src="/logo-rok.avif" alt="Learn Basics Hub" width="194" height="48" className="h-12 w-auto object-contain" />
+              </Link>
 
-          <div>
-            <Link to="/" className="inline-block mb-6">
-              <img src="/logo-rok.avif" alt="Lappy Tutor" className="h-14 w-auto object-contain" />
-            </Link>
-
-            <p className="text-[#4b5563] text-[14px] leading-7 max-w-[320px] mb-7">
-              Lappy Tutor is an educational website created to explain driver basics,
-              device connections, and common system topics in simple language.
-            </p>
+              <p className="text-[#52606d] text-[15px] leading-8 max-w-[700px]">
+                Learn Basics Hub is an educational website that explains driver
+                basics, device connections, and everyday computer hardware
+                topics in simple and easy-to-read language.
+              </p>
+            </div>
 
             <Link
-              to="/contact"
-              className="inline-flex bg-[#1075b8] text-white px-8 py-3 rounded-[4px] text-[14px] font-medium hover:bg-[#0769a3] transition"
+              to="/ask"
+              className="inline-flex items-center justify-center gap-2 bg-[#1e3a8a] text-white px-9 py-4 rounded-full text-[14px] font-semibold hover:bg-[#1e40af] transition shadow-sm w-fit"
             >
-              Contact Us
+              Learn More
+              <ArrowRight size={18} />
             </Link>
           </div>
-
-          <div>
-            <h3 className="text-[24px] font-normal mb-4">Useful Links</h3>
-            <div className="w-[75px] h-[3px] bg-[#1075b8] mb-6"></div>
-
-            <div className="space-y-4 text-[14px]">
-              <Link to="/" className="block hover:text-[#1075b8]">Home</Link>
-              <Link to="/about" className="block hover:text-[#1075b8]">About Us</Link>
-              <Link to="/contact" className="block hover:text-[#1075b8]">Contact</Link>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="text-[24px] font-normal mb-4">Driver Topics</h3>
-            <div className="w-[75px] h-[3px] bg-[#1075b8] mb-6"></div>
-
-            <div className="space-y-4 text-[14px]">
-              <Link to="/drivers/graphics" className="block hover:text-[#1075b8]">Display & Graphics Basics</Link>
-              <Link to="/drivers/audio" className="block hover:text-[#1075b8]">Sound & Audio Drivers</Link>
-              <Link to="/drivers/network" className="block hover:text-[#1075b8]">WiFi & Network Drivers</Link>
-              <Link to="/drivers/printer" className="block hover:text-[#1075b8]">Printer Driver Information</Link>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="text-[24px] font-normal mb-4">Policies</h3>
-            <div className="w-[75px] h-[3px] bg-[#1075b8] mb-6"></div>
-
-            <div className="space-y-4 text-[14px] mb-8">
-              <Link to="/privacy-policy" className="block hover:text-[#1075b8]">Privacy Policy</Link>
-              <Link to="/terms-of-service" className="block hover:text-[#1075b8]">Terms of Service</Link>
-              <Link to="/disclaimer" className="block hover:text-[#1075b8]">Disclaimer</Link>
-              <Link to="/cookie-policy" className="block hover:text-[#1075b8]">Cookie Policy</Link>
-            </div>
-
-            <div className="flex items-start gap-3 text-[#4b5563] text-[14px] leading-7">
-              <Mail size={18} className="text-[#1075b8] mt-1" />
-              <a href="mailto:info@lappytutor.co" className="hover:text-[#1075b8]">
-                info@lappytutor.co
-              </a>
-            </div>
-          </div>
-
         </div>
       </div>
 
-      <div className="w-full bg-[#0769a3] py-6">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-24 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-white text-[13px]">
-            © {currentYear} Lappy Tutor. All rights reserved.
+      {/* Full Width Links Area */}
+      <div className="w-full px-6 md:px-12 lg:px-24 py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+          
+          <div>
+            <div className="w-12 h-12 rounded-2xl bg-[#eef8ff] text-[#1e3a8a] flex items-center justify-center mb-5">
+              <BookOpen size={24} />
+            </div>
+
+            <h3 className="text-[18px] font-semibold text-[#1e3a8a] mb-4">
+              Educational Purpose
+            </h3>
+
+            <p className="text-[#52606d] text-[14px] leading-7 max-w-[360px]">
+              Our content is created for learning and general awareness. We keep
+              driver topics simple, clear, and beginner friendly.
+            </p>
+          </div>
+
+          <LinkList title="Useful Links" links={quickLinks} />
+          <LinkList title="Driver Topics" links={driverTopics} />
+
+          <div>
+            <LinkList title="Policies" links={policies} />
+
+            <div className="mt-8 flex items-start gap-3 text-[#52606d] text-[14px] leading-7">
+              <Mail size={18} className="text-[#1e3a8a] mt-1 shrink-0" />
+              <a
+                href="mailto:info@learnbasicshub.co"
+                className="hover:text-[#1e3a8a] transition"
+              >
+                info@learnbasicshub.co
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Full Width Bottom Bar */}
+      <div className="w-full bg-white border-t border-[#e5edf3] px-6 md:px-12 lg:px-24 py-6">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+          <p className="text-[#52606d] text-[13px]">
+            © {currentYear} Learn Basics Hub. All rights reserved.
           </p>
 
-          <p className="text-white text-[12px]">
+          <p className="text-[#52606d] text-[12px]">
             Educational information only. No software downloads or installation services.
           </p>
         </div>

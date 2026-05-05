@@ -193,77 +193,60 @@ const AllAboutDrivers = () => {
       <CategoryOverview onAction={() => { }} />
       <AboutSection />
       {/* Why Drivers Matter */}
-      <section className="w-full bg-white overflow-hidden border-t-[3px] border-[#1075b8]">
-        <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[720px]">
-          <div className="relative h-[420px] lg:h-auto">
+      <section className="w-full bg-white overflow-hidden font-['Poppins'] py-24 px-6">
+        <div className="max-w-[1450px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+          {/* LEFT IMAGE STYLE */}
+          <div className="relative min-h-[520px]">
+            <div className="absolute left-0 top-0 w-[16px] h-[335px] bg-[#1e3a8a]" />
+
             <img
               src="/chipset.avif"
               alt="Drivers and system hardware"
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute left-[55px] top-0 w-[78%] h-[360px] object-cover shadow-sm"
             />
-            <div className="absolute inset-0 bg-blue-950/10"></div>
+
+            <img
+              src="/bios.avif"
+              alt="Learning about drivers"
+              className="absolute left-0 bottom-0 w-[58%] h-[245px] object-cover border-[10px] border-white shadow-md"
+            />
           </div>
 
-          <div className="flex items-center px-6 md:px-14 lg:px-20 py-16 lg:py-20">
-            <div className="max-w-[620px]">
-              <h2 className="text-[38px] md:text-[44px] font-normal text-[#111827] mb-4">
-                Why Drivers Matter
-              </h2>
+          {/* RIGHT CONTENT */}
+          <div className="max-w-[620px]">
+            <h2 className="text-[36px] md:text-[42px] font-semibold text-[#1e3a8a] leading-tight mb-6">
+              Why Drivers Matter for Your Computer
+            </h2>
 
-              <div className="w-[115px] h-[4px] bg-[#1075b8] mb-6"></div>
+            <p className="text-[#52606d] text-[15px] md:text-[16px] leading-7 mb-9">
+              Drivers help your computer understand the hardware connected to it.
+              They work quietly in the background, so your screen, sound, internet,
+              printer, USB devices and other parts can respond properly.
+            </p>
 
-              <p className="text-[#525b64] text-[15px] md:text-[16px] leading-7 mb-12 max-w-[520px]">
-                Drivers work quietly in the background to help your computer and hardware
-                understand each other. They make everyday functions like sound, display,
-                internet, printing, and device connection work smoothly.
-              </p>
+            <div className="space-y-8">
+              {[
+                { title: "System Communication", value: "55%" },
+                { title: "Performance Support", value: "75%" },
+                { title: "Compatibility", value: "95%" },
+              ].map((item, index) => (
+                <div key={index}>
+                  <h3 className="text-[#1e3a8a] text-[16px] font-medium mb-3">
+                    {item.title}
+                  </h3>
 
-              <div className="space-y-9 mb-12">
-                {[
-                  {
-                    title: 'System Communication',
-                    desc: 'Drivers help your operating system send the right instructions to each hardware part, so devices can respond properly.',
-                    icon: Cpu,
-                  },
-                  {
-                    title: 'Performance Support',
-                    desc: 'The right drivers can make your system feel smoother, improve response, and reduce common device-related issues.',
-                    icon: Zap,
-                  },
-                  {
-                    title: 'Compatibility',
-                    desc: 'Drivers help different hardware and software work together, especially after updates or when new devices are connected.',
-                    icon: ShieldCheck,
-                  },
-                ].map((item, idx) => {
-                  const Icon = item.icon;
-
-                  return (
-                    <div key={idx} className="flex gap-7 items-start">
-                      <div className="w-[58px] shrink-0 pt-1 text-[#1075b8]">
-                        <Icon size={54} strokeWidth={1.4} />
-                      </div>
-
-                      <div>
-                        <h3 className="text-[20px] font-normal text-[#222] mb-2">
-                          {item.title}
-                        </h3>
-                        <p className="text-[#343b45] text-[16px] md:text-[17px] leading-8">
-                          {item.desc}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <Link
-                to="/contact"
-                className="inline-flex bg-[#1075b8] text-white px-10 py-4 rounded-[4px] font-medium shadow-md hover:bg-[#0a6ea3] transition"
-              >
-                Contact Us
-              </Link>
+                  <div className="w-full h-[10px] bg-[#e5e7eb] overflow-hidden">
+                    <div
+                      className="h-full bg-[#1e3a8a]"
+                      style={{ width: item.value }}
+                    ></div>
+                  </div>
+                </div>
+              ))}
             </div>
+
+            
           </div>
         </div>
       </section>
@@ -271,24 +254,35 @@ const AllAboutDrivers = () => {
       {/* Driver Categories */}
       <section
         id="category"
-        className="relative py-24 bg-[#f4f8fb] overflow-hidden font-['Poppins']"
+        className="relative py-24 bg-[#1e3a8a] overflow-hidden font-['Poppins']"
       >
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.7)_45%,rgba(219,231,238,0.75)_100%)]"></div>
+        {/* Background Design */}
+        <div className="absolute top-[-180px] left-[-160px] w-[420px] h-[420px] rounded-full bg-[#1e3a8a]/25 blur-[20px]" />
+        <div className="absolute bottom-[-220px] right-[-180px] w-[520px] h-[520px] rounded-full bg-[#1e3a8a]/20 blur-[10px]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(18,149,234,0.22),transparent_35%)]" />
 
-        <div className="relative z-10 max-w-[1200px] mx-auto px-6 text-center">
-          <h2 className="text-[40px] md:text-[44px] font-normal text-[#111827] mb-3">
-            Driver Categories
-          </h2>
+        <div className="relative z-10 max-w-[1500px] mx-auto px-6">
 
-          <div className="w-[115px] h-[4px] bg-[#1075b8] mx-auto mb-5"></div>
+          {/* Heading */}
+          <div className="max-w-[760px] mx-auto text-center mb-12">
+            <span className="inline-flex mb-4 px-5 py-2 rounded-full bg-white/10 border border-white/15 text-[#b9e6ff] text-sm font-medium">
+              Explore Driver Topics
+            </span>
 
-          <p className="text-[#525b64] text-[15px] md:text-[16px] leading-7 max-w-[580px] mx-auto mb-12">
-            Explore different driver types in a simple way and understand how each one
-            helps your computer, hardware, and connected devices work together.
-          </p>
+            <h2 className="text-[38px] md:text-[48px] font-semibold text-white leading-tight mb-5">
+              Driver Categories Made Easy to Understand
+            </h2>
 
+            <p className="text-white/75 text-[15px] md:text-[16px] leading-7 max-w-[620px] mx-auto">
+              Browse simple driver topics and learn how each driver helps your
+              computer connect with display, sound, internet, printers and other
+              everyday devices.
+            </p>
+          </div>
+
+          {/* Tabs */}
           <div className="flex justify-center mb-14">
-            <div className="inline-flex bg-white/80 shadow-sm rounded-full p-1 border border-zinc-200 overflow-x-auto max-w-full">
+            <div className="inline-flex bg-white/10 backdrop-blur-md rounded-full p-2 border border-white/15 overflow-x-auto max-w-full">
               {driverTypes.map((tab) => {
                 const isActive = activeType === tab.id;
 
@@ -297,8 +291,8 @@ const AllAboutDrivers = () => {
                     key={tab.id}
                     onClick={() => setActiveType(tab.id)}
                     className={`px-7 py-3 rounded-full text-sm font-medium whitespace-nowrap transition ${isActive
-                        ? 'bg-[#1075b8] text-white shadow-md'
-                        : 'text-zinc-600 hover:text-[#1075b8]'
+                      ? "bg-[#1e3a8a] text-white shadow-lg"
+                      : "text-white/75 hover:text-white hover:bg-white/10"
                       }`}
                   >
                     {tab.label}
@@ -308,36 +302,42 @@ const AllAboutDrivers = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 mb-16">
+          {/* Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
             {activeGroup?.items?.map((item, index) => (
               <Link
                 key={index}
                 to={getLinkPath(item.title)}
-                className="bg-white rounded-[4px] shadow-[0_10px_28px_rgba(0,0,0,0.12)] overflow-hidden transition hover:-translate-y-1 hover:shadow-[0_16px_35px_rgba(0,0,0,0.16)] text-left"
+                className="group bg-white rounded-[22px] overflow-hidden shadow-[0_20px_45px_rgba(0,0,0,0.25)] transition duration-300 hover:-translate-y-2 hover:shadow-[0_28px_60px_rgba(0,0,0,0.35)]"
               >
-                <img
-                  src={imageMap[item.title]}
-                  alt={item.title}
-                  className="w-full h-[190px] object-cover"
-                />
+                <div className="relative h-[210px] overflow-hidden">
+                  <img
+                    src={imageMap[item.title]}
+                    alt={item.title}
+                    className="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+                  />
 
-                <div className="p-7">
-                  <h3
-                    className={`text-[22px] font-normal leading-snug mb-4 ${index === 1 ? 'text-[#1075b8]' : 'text-[#333]'
-                      }`}
-                  >
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1e3a8a]/75 via-transparent to-transparent" />
+
+
+                </div>
+
+                <div className="p-7 text-left">
+                  <h3 className="text-[#1e3a8a] text-[22px] font-semibold leading-snug mb-4 group-hover:text-[#1e3a8a] transition">
                     {item.title}
                   </h3>
 
-                  <p className="text-[#6b7280] text-[14px] leading-7">
+                  <p className="text-[#5b6673] text-[14px] leading-7">
                     {item.content}
                   </p>
+
+                  <div className="mt-6 text-[#1e3a8a] text-sm font-semibold">
+                    Read More →
+                  </div>
                 </div>
               </Link>
             ))}
           </div>
-
-
         </div>
       </section>
 
@@ -345,23 +345,32 @@ const AllAboutDrivers = () => {
       <FAQSection />
 
       {/* CTA Section */}
-      <section className="w-full bg-[#1075b8] py-20 md:py-24 font-['Poppins'] text-center overflow-hidden">
-        <div className="max-w-[1100px] mx-auto px-6">
-          <h2 className="text-white text-[38px] md:text-[48px] font-light leading-tight mb-6">
-            Learn More About Drivers in a Simple Way
+      <section className="relative w-full bg-[#1e3a8a] py-24 md:py-28 font-['Poppins'] text-center overflow-hidden">
+        {/* Background Design */}
+        <div className="absolute top-[-160px] left-[-140px] w-[420px] h-[420px] rounded-full bg-[#1e3a8a]/30 blur-[30px]" />
+        <div className="absolute bottom-[-180px] right-[-150px] w-[460px] h-[460px] rounded-full bg-[#1e3a8a]/25 blur-[35px]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(18,149,234,0.16),transparent_45%)]" />
+
+        <div className="relative z-10 max-w-[1100px] mx-auto px-6">
+          <span className="inline-flex mb-5 px-5 py-2 rounded-full bg-white/10 border border-white/15 text-[#b9e6ff] text-sm font-medium">
+            Driver Learning Guide
+          </span>
+
+          <h2 className="text-white text-[38px] md:text-[52px] font-semibold leading-tight mb-6">
+            Learn about Drivers in very simple way
           </h2>
 
-          <p className="text-white text-[15px] md:text-[17px] leading-8 max-w-[760px] mx-auto mb-10">
-            Explore easy driver information created to help you understand how your
-            computer connects with sound, display, internet, printers, and other
-            devices.
+          <p className="text-white/78 text-[15px] md:text-[17px] leading-8 max-w-[760px] mx-auto mb-10">
+            Explore simple driver information that helps you understand how your
+            computer works with sound, display, internet, printers, USB devices and
+            other connected hardware.
           </p>
 
           <Link
-            to="/contact"
-            className="inline-flex items-center justify-center bg-white text-[#1075b8] px-12 py-4 rounded-[4px] font-medium shadow-md hover:bg-[#f3f8ff] transition"
+            to="/ask"
+            className="inline-flex items-center justify-center bg-[#1e3a8a] text-white px-12 py-4 rounded-full font-semibold shadow-[0_18px_40px_rgba(0,0,0,0.25)] hover:bg-[#1e40af] transition"
           >
-            CONTACT US
+            Learn More
           </Link>
         </div>
       </section>

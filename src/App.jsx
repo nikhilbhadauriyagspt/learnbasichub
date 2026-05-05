@@ -10,7 +10,7 @@ const Home = lazy(() => import('./pages/Home'));
 const About = lazy(() => import('./pages/About'));
 const Blog = lazy(() => import('./pages/Blog'));
 const BlogDetail = lazy(() => import('./pages/BlogDetail'));
-const Contact = lazy(() => import('./pages/Contact'));
+const Ask = lazy(() => import('./pages/Ask'));
 
 // Policies
 const PrivacyPolicy = lazy(() => import('./policies/PrivacyPolicy'));
@@ -41,6 +41,7 @@ const BIOSDriver = lazy(() => import('./pages/drivertype/BIOSDriver'));
 const SecurityDriver = lazy(() => import('./pages/drivertype/SecurityDriver'));
 const MonitorDriver = lazy(() => import('./pages/drivertype/MonitorDriver'));
 const PowerManagementDriver = lazy(() => import('./pages/drivertype/PowerManagementDriver'));
+const AdvancedDisplayDriver = lazy(() => import('./pages/drivertype/AdvancedDisplayDriver'));
 
 function App() {
   return (
@@ -49,7 +50,7 @@ function App() {
       <div className="font-sans selection:bg-blue-50 selection:text-blue-600 bg-white min-h-screen flex flex-col">
         <a 
           href="#main-content" 
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-[#1075b8] focus:text-white focus:px-4 focus:py-2 focus:rounded-[4px] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1075b8]"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-[#1e3a8a] focus:text-white focus:px-4 focus:py-2 focus:rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1e3a8a]"
         >
           Skip to content
         </a>
@@ -61,7 +62,7 @@ function App() {
               <Route path="/about" element={<About />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:id" element={<BlogDetail />} />
-              <Route path="/contact" element={<Contact />} />
+              <Route path="/ask" element={<Ask />} />
 
               {/* Driver Routes */}
               <Route path="/drivers/chipset" element={<ChipsetDriver />} />
@@ -79,6 +80,7 @@ function App() {
               <Route path="/drivers/security" element={<SecurityDriver />} />
               <Route path="/drivers/monitor" element={<MonitorDriver />} />
               <Route path="/drivers/power-management" element={<PowerManagementDriver />} />
+              <Route path="/drivers/advanced" element={<AdvancedDisplayDriver />} />
 
               {/* Policy Routes */}
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />

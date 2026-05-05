@@ -1,158 +1,30 @@
 import React from 'react';
-import { Wifi, CheckCircle2, AlertTriangle } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Wifi } from 'lucide-react';
+import DriverPageLayout from '../../components/drivers/DriverPageLayout';
 
 const NetworkDriver = () => {
-  const benefits = [
-    {
-      title: 'Stable Connection',
-      desc: 'Helps your system maintain a consistent internet connection.',
+  const data = {
+    title: 'Network Drivers',
+    description: 'Network drivers help your computer connect to the internet through Wi-Fi or wired connections. They support stable connectivity, smooth data flow, and reliable communication between your system and the network.',
+    icon: Wifi,
+    benefits: [
+      { title: 'Stable Connection', desc: 'Helps your system maintain a consistent internet connection.', icon: Wifi },
+      { title: 'Smooth Data Flow', desc: 'Supports proper data transfer between your device and the network.', icon: Wifi },
+      { title: 'Reliable Detection', desc: 'Ensures your system recognizes Wi-Fi and wired connections correctly.', icon: Wifi },
+    ],
+    whyItMatters: {
+      text: 'Network drivers help your system communicate with networks and ensure stable internet access across everyday usage.'
     },
-    {
-      title: 'Smooth Data Flow',
-      desc: 'Supports proper data transfer between your device and the network.',
-    },
-    {
-      title: 'Reliable Detection',
-      desc: 'Ensures your system recognizes Wi-Fi and wired connections correctly.',
-    },
-  ];
+    commonSigns: [
+      'Internet disconnecting frequently',
+      'Wi-Fi or Ethernet not detected',
+      'Slow or unstable connection',
+      'Network option missing in settings'
+    ],
+    whatItHelpsWith: 'Network drivers support connection stability, device recognition, data transfer reliability, and smooth communication with the internet.'
+  };
 
-  return (
-    <div className="pt-15 bg-white font-['Poppins']">
-
-      {/* HERO */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[620px] border-b border-zinc-100">
-
-        <div className="flex items-center px-6 md:px-12 lg:px-24 py-20">
-          <div className="max-w-[620px]">
-
-            <h1 className="text-[46px] md:text-[64px] font-normal text-[#111827] leading-tight mb-5">
-              Network Drivers
-            </h1>
-
-            <div className="w-[110px] h-[4px] bg-[#1075b8] mb-7"></div>
-
-            <p className="text-[#5f6b7a] text-[16px] md:text-[18px] leading-8 mb-10">
-              Network drivers help your computer connect to the internet through
-              Wi-Fi or wired connections. They support stable connectivity, smooth
-              data transfer, and reliable communication between your system and the network.
-            </p>
-
-            <Link
-              to="/contact"
-              className="inline-flex bg-[#1075b8] text-white px-10 py-4 rounded-[4px] font-medium shadow-md hover:bg-[#0a6ea3] transition"
-            >
-              Learn More
-            </Link>
-
-          </div>
-        </div>
-
-        {/* RIGHT VISUAL */}
-        <div className="relative bg-[#eaf7ff] min-h-[420px] flex items-center justify-center overflow-hidden">
-          <div className="absolute w-[520px] h-[520px] rounded-full bg-white/70"></div>
-          <Wifi size={240} strokeWidth={1.2} className="relative z-10 text-[#1075b8]" />
-          <div className="absolute bottom-0 left-0 right-0 h-[7px] bg-[#1075b8]"></div>
-        </div>
-
-      </section>
-
-      {/* BENEFITS */}
-      <section className="py-20 md:py-24 px-6 md:px-12 lg:px-24 bg-[#f7f7f7]">
-        <div className="max-w-[1300px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
-
-          {benefits.map((item, index) => (
-            <div key={index} className="flex flex-col items-center">
-
-              <div className="w-[116px] h-[116px] rounded-full bg-white border border-zinc-200 flex items-center justify-center text-[#1075b8] mb-7 shadow-sm">
-                <Wifi size={46} />
-              </div>
-
-              <h2 className="text-[23px] font-normal text-[#111827] mb-4">
-                {item.title}
-              </h2>
-
-              <p className="text-[#4b5563] text-[15px] leading-7 max-w-[340px]">
-                {item.desc}
-              </p>
-
-            </div>
-          ))}
-
-        </div>
-      </section>
-
-      {/* INFO */}
-      <section className="py-20 md:py-24 px-6 md:px-12 lg:px-24 bg-white">
-        <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-3 gap-10">
-
-          <div className="lg:col-span-1">
-            <h2 className="text-[36px] md:text-[42px] font-normal text-[#111827] mb-4">
-              Why Network Drivers Matter
-            </h2>
-
-            <div className="w-[95px] h-[4px] bg-[#1075b8] mb-6"></div>
-
-            <p className="text-[#5f6b7a] text-[16px] leading-8">
-              Network drivers help your system communicate with networks and ensure
-              stable internet access across everyday usage.
-            </p>
-          </div>
-
-          <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8">
-
-            <div className="border border-zinc-100 rounded-[18px] p-8 shadow-sm">
-              <AlertTriangle className="text-[#1075b8] mb-5" size={34} />
-              <h3 className="text-[24px] font-normal mb-4">Common Signs</h3>
-
-              <ul className="space-y-3 text-[#5f6b7a] text-[15px] leading-7">
-                <li>Internet disconnecting frequently</li>
-                <li>Wi-Fi or Ethernet not detected</li>
-                <li>Slow or unstable connection</li>
-                <li>Network option missing in settings</li>
-              </ul>
-            </div>
-
-            <div className="border border-zinc-100 rounded-[18px] p-8 shadow-sm">
-              <CheckCircle2 className="text-[#1075b8] mb-5" size={34} />
-              <h3 className="text-[24px] font-normal mb-4">What It Helps With</h3>
-
-              <p className="text-[#5f6b7a] text-[15px] leading-8">
-                Network drivers support connection stability, device recognition,
-                data transfer reliability, and smooth communication with the internet.
-              </p>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="w-full bg-[#1075b8] py-20 md:py-24 text-center">
-        <div className="max-w-[1100px] mx-auto px-6">
-
-          <h2 className="text-white text-[38px] md:text-[48px] font-light leading-tight mb-6">
-            Learn More About Drivers in a Simple Way
-          </h2>
-
-          <p className="text-white text-[15px] md:text-[17px] leading-8 max-w-[760px] mx-auto mb-10">
-            Explore easy driver information created to help you understand how your
-            computer connects with sound, display, internet, printers, and other devices.
-          </p>
-
-          <Link
-            to="/contact"
-            className="inline-flex items-center justify-center bg-white text-[#1075b8] px-12 py-4 rounded-[4px] font-medium shadow-md hover:bg-[#f3f8ff] transition"
-          >
-            CONTACT US
-          </Link>
-
-        </div>
-      </section>
-
-    </div>
-  );
+  return <DriverPageLayout {...data} />;
 };
 
 export default NetworkDriver;

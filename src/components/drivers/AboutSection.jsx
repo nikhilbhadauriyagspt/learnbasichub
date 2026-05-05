@@ -1,62 +1,77 @@
-import React from 'react';
-import { Info } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import React from "react";
+import { ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const AboutSection = () => {
+  const points = [
+    "Simple driver learning for everyday users",
+    "Clear information about WiFi, audio, printer, display and USB drivers",
+    "Easy explanations without confusing technical words",
+  ];
+
   return (
-    <section className="w-full bg-white overflow-hidden font-['Poppins'] border-t-[3px] border-[#1075b8]">
-      <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[720px]">
+    <section className="w-full bg-white overflow-hidden font-['Poppins']">
+      <div className="relative min-h-[720px] bg-[#1e3a8a] overflow-hidden">
+        
+        {/* Decorative Patterns */}
+        <div className="absolute -left-24 -top-24 w-[420px] h-[420px] rounded-full border border-white/10" />
+        <div className="absolute left-10 top-10 w-[260px] h-[260px] rounded-full border border-white/10" />
+        <div className="absolute right-[-160px] top-1/2 -translate-y-1/2 w-[620px] h-[620px] rounded-full bg-[#0d4f8f]" />
+        <div className="absolute right-[-100px] top-1/2 -translate-y-1/2 w-[470px] h-[470px] rounded-full bg-[#1e3a8a]" />
+        <div className="absolute right-10 bottom-10 w-[220px] h-[220px] rounded-full border border-white/10" />
 
-        {/* Left Content */}
-        <div className="flex items-center justify-center px-6 md:px-12 lg:px-20 py-20 md:py-28">
-          <div className="max-w-[620px]">
-            <h2 className="text-[38px] md:text-[44px] font-normal text-[#111827] mb-4">
-              About Us
-            </h2>
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 min-h-[720px]">
+          
+          {/* Left Content */}
+          <div className="flex items-center px-6 md:px-12 lg:px-20 py-20">
+            <div className="max-w-[650px] text-white">
+              <span className="inline-flex items-center bg-white/10 border border-white/15 text-[#b9e6ff] px-5 py-2 rounded-full text-[13px] font-medium mb-7">
+                About Learn Basics Hub
+              </span>
 
-            <div className="w-[115px] h-[4px] bg-[#1075b8] mb-6"></div>
+              <h2 className="text-[38px] md:text-[52px] font-semibold leading-tight mb-6">
+                Learn About Computer Drivers in a Simple Way
+              </h2>
 
-            <p className="text-[#525b64] text-[15px] md:text-[16px] leading-7 mb-10 max-w-[520px]">
-              Lappy Tutor is an educational website created to explain driver
-              topics in a simple and readable way. Our goal is to help users
-              understand how drivers support everyday computer functions.
-            </p>
-
-            <div className="space-y-6 text-[#263241] text-[16px] md:text-[17px] leading-8 mb-10">
-              <p>
-                Drivers help your computer communicate with hardware such as
-                display, sound, WiFi, printers, storage devices, and other
-                connected components.
+              <p className="text-white/80 text-[16px] md:text-[17px] leading-8 mb-8 max-w-[560px]">
+                Learn Basics Hub is made for people who want to understand drivers
+                without heavy technical language. We explain how drivers help
+                your computer work with sound, display, WiFi, printers, USB
+                devices, storage and other connected hardware.
               </p>
 
-              <p>
-                We focus on clear explanations about driver basics, updates,
-                compatibility, and common device behavior without making the
-                information feel confusing or overly technical.
-              </p>
+              <div className="space-y-4 mb-10">
+                {points.map((item, index) => (
+                  <div key={index} className="flex items-center gap-4">
+                    <span className="w-8 h-8 rounded-full bg-[#1e3a8a] flex items-center justify-center shrink-0">
+                      <ChevronRight size={18} />
+                    </span>
+                    <p className="text-white/90 text-[15px] md:text-[16px]">
+                      {item}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+             
             </div>
+          </div>
 
+          {/* Right Image */}
+          <div className="relative min-h-[420px] lg:min-h-full flex items-end justify-center">
+            <div className="absolute bottom-0 right-0 w-full h-[85%] bg-gradient-to-t from-[#1e3a8a] via-transparent to-transparent lg:hidden" />
 
+            <img
+              src="/network.avif"
+              alt="Learning about computer drivers"
+              width="1200"
+              height="800"
+              className="relative z-10 w-full h-full object-cover object-center lg:[clip-path:ellipse(72%_88%_at_70%_50%)]"
+            />
 
-            <Link
-              to="/about"
-              className="inline-flex bg-[#1075b8] text-white px-10 py-4 rounded-[4px] font-medium shadow-md hover:bg-[#0a6ea3] transition"
-            >
-              Learn more about Lappy Tutor
-            </Link>
+            <div className="absolute inset-0 bg-gradient-to-r from-[#1e3a8a] via-[#1e3a8a]/25 to-transparent" />
           </div>
         </div>
-
-        {/* Right Image */}
-        <div className="relative min-h-[420px] lg:min-h-full bg-[#dff4ff]">
-          <img
-            src="/bios.avif"
-            alt="Driver education and computer learning"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-[#1075b8]/20"></div>
-        </div>
-
       </div>
     </section>
   );

@@ -11,98 +11,100 @@ import {
   CheckCircle2,
   FileText,
   RefreshCw,
-} from 'lucide-react';
-import { Link } from 'react-router-dom';
+  Volume2,
+} from "lucide-react";
+import { Link } from "react-router-dom";
 
 const About = () => {
   const values = [
     {
-      title: 'Easy Driver Learning',
+      title: "Simple Driver Knowledge",
       icon: BookOpen,
-      text: 'We explain driver topics in simple language so readers can understand how devices and computers work together.',
+      text: "We explain driver topics in easy language so readers can understand how computers and devices connect with each other.",
     },
     {
-      title: 'Clear Information',
+      title: "Clear Reading Experience",
       icon: FileText,
-      text: 'Our content is written to be readable, useful, and focused on driver awareness without unnecessary complexity.',
+      text: "Every page is written for learning, with clean wording and beginner-friendly explanations about driver concepts.",
     },
     {
-      title: 'Helpful Topic Coverage',
+      title: "Everyday Device Topics",
       icon: Layers,
-      text: 'We cover driver basics, updates, compatibility, display, sound, network, printer, and device-related topics.',
+      text: "We cover display, sound, printer, network, USB, updates, compatibility, and other common driver-related subjects.",
     },
   ];
 
   const topics = [
-    { title: 'Driver Basics', icon: Cpu },
-    { title: 'Updates', icon: RefreshCw },
-    { title: 'Compatibility', icon: Layers },
-    { title: 'Display', icon: Monitor },
-    { title: 'Printer', icon: Printer },
-    { title: 'Network', icon: Wifi },
+    { title: "Driver Basics", icon: Cpu },
+    { title: "Driver Updates", icon: RefreshCw },
+    { title: "Compatibility", icon: Layers },
+    { title: "Display Drivers", icon: Monitor },
+    { title: "Audio Drivers", icon: Volume2 },
+    { title: "Printer Drivers", icon: Printer },
+    { title: "Network Drivers", icon: Wifi },
   ];
 
   return (
-    <div className="bg-white min-h-screen font-['Poppins'] text-[#111827] overflow-hidden">
-      
-      {/* Top Blue Banner */}
-      <section className="relative bg-[#1075b8] py-20 md:py-24 text-center overflow-hidden">
-        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top_right,white,transparent_35%)]"></div>
-        <div className="relative z-10 px-6">
-          <h1 className="text-white text-[42px] md:text-[56px] font-light mb-4">
-            About Us
+    <div className="bg-white pt-20 font-['Poppins'] text-[#111827] overflow-hidden">
+      {/* Hero */}
+      <section className="relative bg-white py-24 md:py-28 px-6 border-b border-[#e5edf3]">
+        <div className="absolute top-[-160px] right-[-160px] w-[440px] h-[440px] bg-[#eef8ff] rounded-full blur-[80px]" />
+        <div className="relative z-10 max-w-[1100px] mx-auto text-center">
+          <span className="inline-flex mb-5 px-5 py-2 rounded-full bg-[#eef8ff] text-[#1e3a8a] text-[13px] font-semibold">
+            About Learn Basics Hub
+          </span>
+
+          <h1 className="text-[42px] md:text-[58px] font-semibold text-[#071b3a] leading-tight mb-6">
+            A Simple Place to Learn About Drivers
           </h1>
-          <p className="text-white text-[15px] md:text-[17px] max-w-[650px] mx-auto leading-8">
-            A simple educational space for learning how drivers help computers,
-            hardware, and connected devices work together.
+
+          <p className="text-[#52606d] text-[16px] md:text-[18px] leading-8 max-w-[760px] mx-auto">
+            Learn Basics Hub is an educational website created to make driver topics
+            easier to understand. We share clear information about how drivers
+            help computers work with display, sound, WiFi, printers, and other
+            connected devices.
           </p>
         </div>
       </section>
 
-      {/* Our Story */}
-      <section className="relative pt-20 pb-10 px-6 md:px-12 lg:px-24 text-center">
-        <div className="max-w-[900px] mx-auto">
-          <h2 className="text-[34px] md:text-[42px] font-normal mb-4">
-            Our Story
-          </h2>
-          <div className="w-[90px] h-[3px] bg-[#1075b8] mx-auto mb-7"></div>
+      {/* Story */}
+      <section className="py-24 px-6 md:px-12 lg:px-24 bg-white">
+        <div className="max-w-[1350px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+          <div>
+            <span className="text-[#1e3a8a] text-sm font-semibold uppercase tracking-wide">
+              Our Purpose
+            </span>
 
-          <p className="text-[#5f6b7a] text-[16px] leading-8 mb-6">
-            Lappy Tutor was created to make driver information easier to
-            understand. Many people use computers every day, but driver-related
-            topics can feel confusing because they are often explained in a very
-            technical way.
-          </p>
+            <h2 className="text-[36px] md:text-[46px] font-semibold text-[#071b3a] mt-3 mb-6 leading-tight">
+              Driver Information Written for Everyday Readers
+            </h2>
 
-          <p className="text-[#5f6b7a] text-[16px] leading-8">
-            Our goal is to explain these topics in a clear and human way. We focus
-            on educational content about driver basics, updates, compatibility,
-            and common device behavior so readers can learn what happens behind
-            the scenes without feeling overwhelmed.
-          </p>
-        </div>
-      </section>
+            <p className="text-[#52606d] text-[16px] leading-8 mb-5">
+              Many people use computers daily, but driver topics can feel hard
+              to understand when they are explained with complex words. Lappy
+              Tutor was created to make these topics simple, readable, and useful.
+            </p>
 
-      {/* Large Illustration Style Area */}
-      <section className="relative pt-8 pb-20 overflow-hidden">
-        <div className="max-w-[1500px] mx-auto px-6">
-          <div className="relative min-h-[430px] flex items-end justify-center">
-            <div className="absolute bottom-0 left-0 right-0 h-[6px] bg-[#1075b8] rounded-full"></div>
+            <p className="text-[#52606d] text-[16px] leading-8">
+              Our content focuses on driver basics, updates, compatibility, and
+              device behavior. The goal is to help readers understand what
+              drivers do and why they matter in everyday computer use.
+            </p>
+          </div>
 
-            <div className="w-full grid grid-cols-2 md:grid-cols-6 gap-6 items-end text-[#1075b8]">
-              {topics.map((item, index) => {
+          <div className="bg-[#f8fbff] border border-[#e3edf7] rounded-[30px] p-8 md:p-10">
+            <div className="grid grid-cols-2 gap-5">
+              {topics.slice(0, 6).map((item, index) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={index}
-                    className={`flex flex-col items-center justify-end ${
-                      index % 2 === 0 ? 'pb-16' : 'pb-28'
-                    }`}
+                    className="bg-white border border-[#e5edf3] rounded-[22px] p-6 text-center"
                   >
-                    <div className="w-[96px] h-[96px] md:w-[120px] md:h-[120px] rounded-full border-[3px] border-[#1075b8] flex items-center justify-center bg-white shadow-sm mb-5">
-                      <Icon size={44} strokeWidth={1.8} />
+                    <div className="w-14 h-14 mx-auto rounded-2xl bg-[#eef8ff] text-[#1e3a8a] flex items-center justify-center mb-4">
+                      <Icon size={26} />
                     </div>
-                    <p className="text-[#111827] text-[14px] md:text-[16px] font-medium">
+                    <p className="text-[#071b3a] text-[14px] font-semibold">
                       {item.title}
                     </p>
                   </div>
@@ -113,22 +115,36 @@ const About = () => {
         </div>
       </section>
 
-      {/* Three Small Cards */}
-      <section className="bg-[#f7f7f7] py-20 md:py-24 px-6 md:px-12 lg:px-24">
-        <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
+      {/* Values */}
+      <section className="bg-[#f8fbff] py-24 px-6 md:px-12 lg:px-24">
+        <div className="max-w-[1250px] mx-auto text-center mb-14">
+          <h2 className="text-[36px] md:text-[46px] font-semibold text-[#071b3a] mb-5">
+            What We Focus On
+          </h2>
+
+          <p className="text-[#52606d] text-[16px] leading-8 max-w-[700px] mx-auto">
+            Our website is built around simple driver education, clear topic
+            organization, and easy-to-read explanations.
+          </p>
+        </div>
+
+        <div className="max-w-[1250px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
           {values.map((item, index) => {
             const Icon = item.icon;
             return (
-              <div key={index} className="flex flex-col items-center">
-                <div className="w-[88px] h-[88px] rounded-full bg-white border border-zinc-200 shadow-sm flex items-center justify-center text-[#1075b8] mb-7">
-                  <Icon size={36} strokeWidth={1.7} />
+              <div
+                key={index}
+                className="bg-white border border-[#e5edf3] rounded-[28px] p-9 text-center shadow-[0_18px_45px_rgba(7,27,58,0.06)]"
+              >
+                <div className="w-[82px] h-[82px] rounded-[24px] bg-[#eef8ff] text-[#1e3a8a] flex items-center justify-center mx-auto mb-7">
+                  <Icon size={34} strokeWidth={1.7} />
                 </div>
 
-                <h3 className="text-[22px] font-normal mb-4">
+                <h3 className="text-[22px] font-semibold text-[#071b3a] mb-4">
                   {item.title}
                 </h3>
 
-                <p className="text-[#4b5563] text-[15px] leading-7 max-w-[330px] mx-auto">
+                <p className="text-[#52606d] text-[15px] leading-7">
                   {item.text}
                 </p>
               </div>
@@ -138,46 +154,54 @@ const About = () => {
       </section>
 
       {/* Mission Vision */}
-      <section className="py-22 md:py-28 px-6 md:px-12 lg:px-24 bg-white">
-        <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
-          <div className="border border-zinc-100 rounded-[24px] p-8 md:p-10 shadow-sm">
-            <Target className="text-[#1075b8] mb-6" size={36} />
-            <h3 className="text-[28px] font-normal mb-4">Our Mission</h3>
-            <p className="text-[#5f6b7a] text-[16px] leading-8">
-              To make driver-related information simple, readable, and useful for
-              everyday users who want to understand how their devices work.
+      <section className="py-24 px-6 md:px-12 lg:px-24 bg-white">
+        <div className="max-w-[1250px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="border border-[#e5edf3] rounded-[28px] p-9 md:p-10 bg-white">
+            <Target className="text-[#1e3a8a] mb-6" size={38} />
+            <h3 className="text-[30px] font-semibold text-[#071b3a] mb-4">
+              Our Mission
+            </h3>
+            <p className="text-[#52606d] text-[16px] leading-8">
+              To make driver-related learning simple for users who want to
+              understand how computers connect with hardware and everyday
+              devices.
             </p>
           </div>
 
-          <div className="border border-zinc-100 rounded-[24px] p-8 md:p-10 shadow-sm">
-            <Eye className="text-[#1075b8] mb-6" size={36} />
-            <h3 className="text-[28px] font-normal mb-4">Our Vision</h3>
-            <p className="text-[#5f6b7a] text-[16px] leading-8">
-              To create a clear educational resource where driver basics,
-              compatibility, updates, and device topics are explained without
-              confusing language.
+          <div className="border border-[#e5edf3] rounded-[28px] p-9 md:p-10 bg-white">
+            <Eye className="text-[#1e3a8a] mb-6" size={38} />
+            <h3 className="text-[30px] font-semibold text-[#071b3a] mb-4">
+              Our Vision
+            </h3>
+            <p className="text-[#52606d] text-[16px] leading-8">
+              To create a clean educational space where driver basics, updates,
+              compatibility, and device topics are explained without confusing
+              language.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Trust Line */}
-      <section className="bg-[#1075b8] py-16 text-center px-6">
+      {/* CTA */}
+      <section className="bg-[#071b3a] py-20 px-6 text-center">
         <div className="max-w-[900px] mx-auto">
-          <CheckCircle2 className="mx-auto text-white mb-5" size={42} />
-          <h2 className="text-white text-[32px] md:text-[42px] font-light mb-5">
-            Built for Clear Driver Education
+          <CheckCircle2 className="mx-auto text-[#b9e6ff] mb-5" size={42} />
+
+          <h2 className="text-white text-[34px] md:text-[46px] font-semibold mb-5">
+            Built for Driver Education
           </h2>
-          <p className="text-white text-[16px] leading-8 max-w-[720px] mx-auto mb-9">
-            Our content is informational only and created to help readers learn
-            about drivers, connected devices, and system behavior in a simple way.
+
+          <p className="text-white/75 text-[16px] leading-8 max-w-[720px] mx-auto mb-9">
+            Learn Basics Hub shares informational content about drivers, device
+            connections, and computer hardware behavior in a simple learning
+            format.
           </p>
 
           <Link
-            to="/contact"
-            className="inline-flex items-center gap-3 bg-white text-[#1075b8] px-10 py-4 rounded-[4px] font-medium hover:bg-[#f3f8ff] transition"
+            to="/ask"
+            className="inline-flex items-center gap-3 bg-white text-[#1e3a8a] px-10 py-4 rounded-full font-medium hover:bg-[#f3f8ff] transition"
           >
-            Contact Us <ArrowRight size={18} />
+            Learn More <ArrowRight size={18} />
           </Link>
         </div>
       </section>

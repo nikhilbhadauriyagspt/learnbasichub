@@ -2,8 +2,8 @@ const fs = require('fs');
 const path = require('path');
 
 const replacements = {
-    '#1295ea': '#1075b8',
-    '#1594ee': '#1075b8',
+    '#1e3a8a': '#1e3a8a',
+    '#1594ee': '#1e3a8a',
     '#7b8491': '#525b64',
     '#0879bd': '#0769a3',
     '#0d83cf': '#0a6ea3',

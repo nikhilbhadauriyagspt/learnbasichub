@@ -1,42 +1,85 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Monitor, Wifi, Printer, Volume2 } from "lucide-react";
 
 const CategoryOverview = () => {
+  const items = [
+    {
+      icon: <Monitor size={34} />,
+      title: "Display & Graphics",
+      text: "Learn how display drivers help your screen show clear visuals, proper resolution and smooth movement.",
+    },
+    {
+      icon: <Wifi size={34} />,
+      title: "WiFi & Network",
+      text: "Understand how network drivers help your laptop connect with internet, routers.",
+    },
+    {
+      icon: <Printer size={34} />,
+      title: "Printer Connection",
+      text: "Explore how printer drivers help your computer recognize printers and send print commands properly.",
+    },
+    {
+      icon: <Volume2 size={34} />,
+      title: "Audio & Sound",
+      text: "Know how sound drivers support speakers, headphones, microphones.",
+    },
+  ];
+
   return (
-    <section className="w-full bg-white font-['Poppins'] overflow-hidden">
-      
-      {/* Top Content */}
-      <div className="max-w-[1840px] mx-auto px-6 py-20 grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+    <section className="w-full bg-white font-['Poppins'] overflow-hidden py-24">
+      <div className="w-full px-6 md:px-12 lg:px-24 grid grid-cols-1 lg:grid-cols-[45%_55%] gap-14 items-center">
         
-        {/* LEFT */}
-        <div>
-          <h1 className="text-[38px] font-normal text-[#111827] mb-4">
-            Understanding the Different Types of Drivers That Keep Your System Running
-          </h1>
+        {/* LEFT IMAGE AREA */}
+        <div className="relative min-h-[520px] flex items-center justify-center">
+          <div className="absolute w-[430px] h-[430px] rounded-full bg-[#e7f5ff]" />
+          <div className="absolute w-[330px] h-[330px] rounded-full border-[28px] border-[#1e3a8a]/15" />
 
-          <div className="w-[110px] h-[4px] bg-[#1075b8] mb-5"></div>
-
-          <p className="text-[#525b64] text-[15px] leading-7 max-w-[460px]">
-            Every computer depends on different types of drivers working quietly in the background. 
-            These drivers help your system connect with hardware and make sure everything runs smoothly.
-          </p>
+          <img
+            src="/graphics.avif"
+            alt="Driver learning"
+            width="720"
+            height="520"
+            className="relative z-10 w-full max-w-[720px] h-[520px] object-cover rounded-3xl shadow-xl"
+          />
         </div>
 
-        {/* RIGHT */}
-        <div>
-          <p className="text-[#111827] text-[16px] leading-7">
-            Some drivers handle everyday functions like display, sound, and internet connection, 
-            while others focus on specific hardware such as storage devices or external accessories 
-            like printers. There are also advanced layers that improve performance, security, and 
-            overall system stability. Together, these drivers ensure your device works properly 
-            without you needing to worry about what’s happening behind the scenes.
+        {/* RIGHT CONTENT AREA */}
+        <div className="w-full max-w-[760px]">
+          <span className="text-[#1e3a8a] text-sm font-semibold tracking-wide">
+            Driver Learning
+          </span>
+
+          <h2 className="text-[38px] md:text-[48px] font-semibold text-[#111827] mt-3 mb-5 leading-tight">
+            Learn the Main Driver Topics in One Simple Place
+          </h2>
+
+          <p className="text-[#525b64] text-[16px] leading-7 max-w-[680px] mb-10">
+            Learn Basics Hub explains driver topics in a clear and human way, so you
+            can understand how your computer works with screen, sound, internet,
+            printer and other connected devices.
           </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+            {items.map((item, index) => (
+              <div key={index} className="flex gap-5">
+                <div className="w-[70px] h-[70px] rounded-2xl bg-[#e7f5ff] text-[#1e3a8a] flex items-center justify-center shrink-0">
+                  {item.icon}
+                </div>
+
+                <div>
+                  <h3 className="text-[#111827] text-[20px] font-semibold mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-[#4b5563] text-[15px] leading-7">
+                    {item.text}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
       </div>
-
-      
-
     </section>
   );
 };
